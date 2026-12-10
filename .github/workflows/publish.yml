@@ -47,3 +47,23 @@ jobs:
 
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
+
+  # Opens an ha-resideo-firstalert PR bumping its exact pyresideo-firstalert pin, which is the only way
+  # a release reaches its users. Needs HA_RESIDEO_FIRSTALERT_TOKEN: a fine-grained token
+  # with Contents and Pull requests read/write on zackwag/ha-resideo-firstalert.
+  bump-ha-resideo-firstalert:
+    needs: publish
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Open the ha-resideo-firstalert bump PR
+        env:
+          GH_TOKEN: ${{ secrets.HA_RESIDEO_FIRSTALERT_TOKEN }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: VERSION="${TAG#v}" .github/scripts/bump-ha-resideo-firstalert.sh
