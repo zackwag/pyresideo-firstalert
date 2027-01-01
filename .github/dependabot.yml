@@ -11,6 +11,9 @@ updates:
   - package-ecosystem: "pip"
     directory: "/"
     schedule:
+      day: "saturday"
+      time: "06:00"
+      timezone: "America/New_York"
       interval: "weekly"
     cooldown:
       default-days: 7
@@ -29,6 +32,9 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
+      day: "saturday"
+      time: "06:00"
+      timezone: "America/New_York"
       interval: "weekly"
     cooldown:
       default-days: 7
